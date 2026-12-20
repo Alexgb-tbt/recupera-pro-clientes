@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recupera PRO · Clientes</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --danger: #dc2626;
+      --success: #059669;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 4px; }
+    h2 { font-size: 1.05rem; margin: 0 0 12px; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin: 0; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+      .grid-kpi { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); }
+    .kpi .value { font-size: 1.2rem; font-weight: 700; margin-top: 4px; }
+    .kpi.alert .value { color: var(--danger); }
+    .alert-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .space-between { justify-content: space-between; }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      margin-top: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--primary-hover); }
+    button.success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    button.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    button.active {
+      background: #111827;
+      border-color: #111827;
+      color: #fff;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 12px;
+    }
+    @media (min-width: 640px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid .full { grid-column: 1 / -1; }
+    }
+    .cliente-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .cliente-item.vencido {
+      border-left: 4px solid var(--danger);
+    }
+    .cliente-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .cliente-nome { font-weight: 700; font-size: 1rem; }
+    .cliente-meta { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .cliente-obs {
+      font-size: 0.84rem;
+      color: #374151;
+      background: #f9fafb;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-top: 8px;
+      white-space: pre-wrap;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #374151;
+    }
+    .badge.vencido { background: #fee2e2; color: #991b1b; }
+    .hidden { display: none !important; }
+    .auth-box {
+      max-width: 400px;
+      margin: 48px auto;
+      padding: 0 16px;
+    }
+    .msg { font-size: 0.85rem; margin-top: 10px; }
+    .msg.err { color: var(--danger); }
+    .msg.ok { color: var(--success); }
+    .resumo-panel {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .resumo-preview {
+      width: 100%;
+      min-height: 150px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN -->
+  <div id="auth-view" class="auth-box">
+    <div class="card">
+      <h1>Recupera PRO · Clientes</h1>
+      <p class="subtitle">Entre com seu e-mail e senha para acessar.</p>
+      <label for="auth-email">E-mail</label>
+      <input id="auth-email" type="email" placeholder="seu@email.com" autocomplete="email" />
+      <label for="auth-password">Senha</label>
+      <input id="auth-password" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" />
+      <div class="row" style="margin-top: 14px;">
+        <button id="btn-login" class="primary" style="flex:1;">Entrar</button>
+        <button id="btn-signup" style="flex:1;">Criar conta</button>
+      </div>
+      <div id="auth-msg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- APP PRINCIPAL -->
+  <div id="app-view" class="container hidden">
+    <header>
+      <div>
+        <h1>Recupera PRO · Clientes</h1>
+        <p id="user-email" class="subtitle"></p>
+      </div>
+      <button id="btn-logout" class="btn-sm">Sair</button>
+    </header>
+
+    <div id="alerta-vencidos" class="alert-box hidden"></div>
+
+    <!-- INDICADORES -->
+    <div class="grid-kpi">
+      <div class="kpi">
+        <div class="label">Clientes</div>
+        <div id="kpi-qtd" class="value">0</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Total dos planos</div>
+        <div id="kpi-total" class="value">R$ 0,00</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Comissão (10%)</div>
+        <div id="kpi-comissao" class="value">R$ 0,00</div>
+      </div>
+      <div class="kpi alert">
+        <div class="label">Vencidos (geral)</div>
+        <div id="kpi-vencidos" class="value">0</div>
+      </div>
+    </div>
+
+    <!-- FILTROS E BOTÃO DE EXTRAIR RESUMO -->
+    <div class="card">
+      <div class="row space-between">
+        <div class="row">
+          <button id="btn-modo-mes" class="active">Do mês</button>
+          <button id="btn-modo-todos">Todos</button>
+          <input id="filtro-mes" type="month" style="width: auto;" />
+        </div>
+        <button id="btn-abrir-resumo" class="primary">Extrair resumo</button>
+      </div>
+
+      <div style="margin-top: 10px;">
+        <input id="filtro-busca" type="text" placeholder="Filtrar por nome, plano ou observação..." />
+      </div>
+
+      <!-- PAINEL DE RESUMO -->
+      <div id="resumo-panel" class="resumo-panel hidden">
+        <div class="row space-between">
+          <strong>Resumo (primeiro nome, plano e comissão)</strong>
+          <button id="btn-fechar-resumo" class="btn-sm">Fechar</button>
+        </div>
+        <textarea id="resumo-texto" class="resumo-preview" readonly></textarea>
+        <div class="row" style="margin-top: 8px;">
+          <button id="btn-copiar-resumo" class="success">Copiar para WhatsApp</button>
+          <button id="btn-baixar-csv">Baixar CSV</button>
+        </div>
+        <div id="resumo-msg" class="msg ok"></div>
+      </div>
+    </div>
+
+    <!-- FORMULÁRIO DE CADASTRO / EDIÇÃO -->
+    <div class="card">
+      <h2 id="form-titulo">Novo cliente</h2>
+      <form id="cliente-form">
+        <input type="hidden" id="cliente-id" />
+        <div class="form-grid">
+          <div>
+            <label for="campo-nome">Nome do cliente</label>
+            <input id="campo-nome" type="text" required />
+          </div>
+          <div>
+            <label for="campo-plano">Plano</label>
+            <input id="campo-plano" type="text" placeholder="Ex.: Mensal, Anual..." />
+          </div>
+          <div>
+            <label for="campo-valor">Valor (R$)</label>
+            <input id="campo-valor" type="number" step="0.01" min="0" required />
+          </div>
+          <div>
+            <label for="campo-vencimento">Vencimento</label>
+            <input id="campo-vencimento" type="date" required />
+          </div>
+          <div class="full">
+            <label for="campo-obs">Observações</label>
+            <textarea id="campo-obs" placeholder="Anotações deste cliente..."></textarea>
+          </div>
+        </div>
+        <div class="row" style="margin-top: 12px;">
+          <button type="submit" class="primary">Salvar plano</button>
+          <button type="button" id="btn-limpar">Limpar / Novo</button>
+          <button type="button" id="btn-renovar" class="hidden">Renovar a partir de hoje</button>
+          <button type="button" id="btn-excluir" class="danger hidden">Excluir</button>
+        </div>
+        <div id="form-msg" class="msg"></div>
+      </form>
+    </div>
+
+    <!-- LISTA DE CLIENTES -->
+    <div class="card">
+      <h2>Lista de clientes</h2>
+      <div id="lista-clientes"></div>
+    </div>
+  </div>
+
+  <script>
+    // ======= CONFIGURAÇÃO DO SUPABASE =======
+    // Copie esses dois valores do seu index.html atual (ou em Project Settings > API no Supabase)
+    const SUPABASE_URL = "COLE_SUA_SUPABASE_URL_AQUI";
+    const SUPABASE_ANON_KEY = "COLE_SUA_SUPABASE_ANON_KEY_AQUI";
+    const TABELA = "clientes"; // ajuste se o nome da tabela for diferente
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Estado da tela
+    let todosClientes = [];
+    let clientesExibidos = [];
+    let modoFiltro = "mes"; // "mes" | "todos"
+
+    // Helpers
+    const $ = (id) => document.getElementById(id);
+    const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const hojeISO = () => new Date().toISOString().slice(0, 10);
+    const mesAtualISO = () => new Date().toISOString().slice(0, 7);
+    const fmtData = (iso) => {
+      if (!iso) return "-";
+      const [a, m, d] = String(iso).slice(0, 10).split("-");
+      return `${d}/${m}/${a}`;
+    };
+    const estaVencido = (iso) => iso && String(iso).slice(0, 10) < hojeISO();
+
+    function primeiroNome(nomeCompleto) {
+      const limpo = String(nomeCompleto || "").trim();
+      if (!limpo) return "Sem nome";
+      return limpo.split(/\s+/)[0];
+    }
+
+    // Inicializa seletor de mês
+    $("filtro-mes").value = mesAtualISO();
+
+    // ======= AUTENTICAÇÃO =======
+    async function checarSessao() {
+      const { data } = await sb.auth.getSession();
+      if (data.session) {
+        $("auth-view").classList.add("hidden");
+        $("app-view").classList.remove("hidden");
+        $("user-email").textContent = data.session.user.email;
+        await carregarClientes();
+      } else {
+        $("auth-view").classList.remove("hidden");
+        $("app-view").classList.add("hidden");
+      }
+    }
+
+    $("btn-login").addEventListener("click", async () => {
+      const email = $("auth-email").value.trim();
+      const password = $("auth-password").value;
+      $("auth-msg").textContent = "";
+      $("auth-msg").className = "msg";
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        $("auth-msg").textContent = error.message;
+        $("auth-msg").className = "msg err";
+      } else {
+        checarSessao();
+      }
+    });
+
+    $("btn-signup").addEventListener("click", async () => {
+      const email = $("auth-email").value.trim();
+      const password = $("auth-password").value;
+      $("auth-msg").textContent = "";
+      const { error } = await sb.auth.signUp({ email, password });
+      if (error) {
+        $("auth-msg").textContent = error.message;
+        $("auth-msg").className = "msg err";
+      } else {
+        $("auth-msg").textContent = "Conta criada! Confirme seu e-mail e clique em Entrar.";
+        $("auth-msg").className = "msg ok";
+      }
+    });
+
+    $("btn-logout").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      checarSessao();
+    });
+
+    // ======= DADOS =======
+    async function carregarClientes() {
+      const { data, error } = await sb
+        .from(TABELA)
+        .select("*")
+        .order("vencimento", { ascending: true });
+
+      if (error) {
+        alert("Erro ao carregar clientes: " + error.message);
+        return;
+      }
+      todosClientes = data || [];
+      renderizar();
+    }
+
+    function aplicarFiltros() {
+      const busca = $("filtro-busca").value.trim().toLowerCase();
+      const mes = $("filtro-mes").value; // YYYY-MM
+
+      return todosClientes.filter((c) => {
+        if (modoFiltro === "mes" && mes) {
+          const vencMes = String(c.vencimento || "").slice(0, 7);
+          if (vencMes !== mes) return false;
+        }
+        if (busca) {
+          const alvo = `${c.nome || ""} ${c.plano || ""} ${c.observacoes || ""}`.toLowerCase();
+          if (!alvo.includes(busca)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderizar() {
+      clientesExibidos = aplicarFiltros();
+
+      // KPIs gerais de vencidos
+      const vencidosGeral = todosClientes.filter((c) => estaVencido(c.vencimento));
+      $("kpi-vencidos").textContent = vencidosGeral.length;
+      if (vencidosGeral.length > 0) {
+        $("alerta-vencidos").classList.remove("hidden");
+        $("alerta-vencidos").textContent = `Atenção: há ${vencidosGeral.length} cliente(s) com plano vencido.`;
+      } else {
+        $("alerta-vencidos").classList.add("hidden");
+      }
+
+      // KPIs do filtro atual
+      const total = clientesExibidos.reduce((acc, c) => acc + Number(c.valor || 0), 0);
+      $("kpi-qtd").textContent = clientesExibidos.length;
+      $("kpi-total").textContent = fmtBRL(total);
+      $("kpi-comissao").textContent = fmtBRL(total * 0.1);
+
+      // Lista
+      const container = $("lista-clientes");
+      container.innerHTML = "";
+      if (clientesExibidos.length === 0) {
+        container.innerHTML = `<p class="subtitle">Nenhum cliente encontrado neste filtro.</p>`;
+      } else {
+        clientesExibidos.forEach((c) => {
+          const vencido = estaVencido(c.vencimento);
+          const div = document.createElement("div");
+          div.className = `cliente-item ${vencido ? "vencido" : ""}`;
+          div.innerHTML = `
+            <div class="cliente-head">
+              <div>
+                <div class="cliente-nome">${c.nome || "Sem nome"}</div>
+                <div class="cliente-meta">
+                  ${c.plano ? c.plano + " · " : ""}<strong>${fmtBRL(c.valor)}</strong> · Venc.: ${fmtData(c.vencimento)}
+                </div>
+              </div>
+              <span class="badge ${vencido ? "vencido" : ""}">${vencido ? "Vencido" : "Em dia"}</span>
+            </div>
+            ${c.observacoes ? `<div class="cliente-obs">${c.observacoes}</div>` : ""}
+            <div class="row" style="margin-top:8px;">
+              <button type="button" class="btn-sm">Editar</button>
+            </div>
+          `;
+          div.querySelector("button").addEventListener("click", () => preencherFormulario(c));
+          container.appendChild(div);
+        });
+      }
+
+      // Se o painel de resumo estiver aberto, mantém atualizado
+      if (!$("resumo-panel").classList.contains("hidden")) {
+        $("resumo-texto").value = montarTextoResumo();
+      }
+    }
+
+    // ======= FILTROS UI =======
+    $("btn-modo-mes").addEventListener("click", () => {
+      modoFiltro = "mes";
+      $("btn-modo-mes").classList.add("active");
+      $("btn-modo-todos").classList.remove("active");
+      $("filtro-mes").classList.remove("hidden");
+      renderizar();
+    });
+
+    $("btn-modo-todos").addEventListener("click", () => {
+      modoFiltro = "todos";
+      $("btn-modo-todos").classList.add("active");
+      $("btn-modo-mes").classList.remove("active");
+      $("filtro-mes").classList.add("hidden");
+      renderizar();
+    });
+
+    $("filtro-mes").addEventListener("change", renderizar);
+    $("filtro-busca").addEventListener("input", renderizar);
+
+    // ======= EXTRAIR RESUMO (PRIMEIRO NOME, VALOR DO PLANO E COMISSÃO) =======
+    function montarTextoResumo() {
+      const total = clientesExibidos.reduce((acc, c) => acc + Number(c.valor || 0), 0);
+      const comissaoTotal = total * 0.1;
+      const periodo = modoFiltro === "mes" ? `Mês ${$("filtro-mes").value}` : "Todos os meses";
+
+      const linhas = clientesExibidos.map((c) => {
+        const valor = Number(c.valor || 0);
+        const comissao = valor * 0.1;
+        return `${primeiroNome(c.nome)} | Plano: ${fmtBRL(valor)} | Comissão: ${fmtBRL(comissao)}`;
+      });
+
+      return [
+        `Resumo (${periodo})`,
+        ...(linhas.length ? linhas : ["Nenhum cliente no filtro atual"]),
+        "",
+        `Total planos: ${fmtBRL(total)} | Total comissão: ${fmtBRL(comissaoTotal)}`
+      ].join("\n");
+    }
+
+    $("btn-abrir-resumo").addEventListener("click", () => {
+      $("resumo-texto").value = montarTextoResumo();
+      $("resumo-msg").textContent = "";
+      $("resumo-panel").classList.remove("hidden");
+    });
+
+    $("btn-fechar-resumo").addEventListener("click", () => {
+      $("resumo-panel").classList.add("hidden");
+    });
+
+    $("btn-copiar-resumo").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("resumo-texto").value);
+        $("resumo-msg").textContent = "Resumo copiado! Só colar no WhatsApp.";
+      } catch {
+        $("resumo-texto").select();
+        document.execCommand("copy");
+        $("resumo-msg").textContent = "Resumo copiado!";
+      }
+    });
+
+    $("btn-baixar-csv").addEventListener("click", () => {
+      const cabecalho = ["Primeiro_Nome", "Valor_Plano", "Comissao_10%"];
+      const linhas = clientesExibidos.map((c) => {
+        const valor = Number(c.valor || 0);
+        const comissao = valor * 0.1;
+        return [
+          primeiroNome(c.nome),
+          valor.toFixed(2).replace(".", ","),
+          comissao.toFixed(2).replace(".", ",")
+        ];
+      });
+
+      const csv = [cabecalho, ...linhas]
+        .map((r) => r.map((cel) => `"${cel}"`).join(";"))
+        .join("\n");
+
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `resumo-${modoFiltro === "mes" ? $("filtro-mes").value : "todos"}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      $("resumo-msg").textContent = "Arquivo CSV baixado!";
+    });
+
+    // ======= FORMULÁRIO =======
+    function preencherFormulario(c) {
+      $("form-titulo").textContent = "Editar cliente";
+      $("cliente-id").value = c.id;
+      $("campo-nome").value = c.nome || "";
+      $("campo-plano").value = c.plano || "";
+      $("campo-valor").value = c.valor ?? "";
+      $("campo-vencimento").value = String(c.vencimento || "").slice(0, 10);
+      $("campo-obs").value = c.observacoes || "";
+      $("btn-renovar").classList.remove("hidden");
+      $("btn-excluir").classList.remove("hidden");
+      $("form-msg").textContent = "";
+      window.scrollTo({ top: $("cliente-form").offsetTop - 20, behavior: "smooth" });
+    }
+
+    function limparFormulario() {
+      $("form-titulo").textContent = "Novo cliente";
+      $("cliente-id").value = "";
+      $("cliente-form").reset();
+      $("campo-vencimento").value = hojeISO();
+      $("btn-renovar").classList.add("hidden");
+      $("btn-excluir").classList.add("hidden");
+      $("form-msg").textContent = "";
+    }
+
+    $("btn-limpar").addEventListener("click", limparFormulario);
+
+    $("cliente-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = $("cliente-id").value;
+      const payload = {
+        nome: $("campo-nome").value.trim(),
+        plano: $("campo-plano").value.trim(),
+        valor: Number($("campo-valor").value || 0),
+        vencimento: $("campo-vencimento").value,
+        observacoes: $("campo-obs").value.trim()
+      };
+
+      const { error } = id
+        ? await sb.from(TABELA).update(payload).eq("id", id)
+        : await sb.from(TABELA).insert([payload]);
+
+      if (error) {
+        $("form-msg").textContent = "Erro ao salvar: " + error.message;
+        $("form-msg").className = "msg err";
+        return;
+      }
+
+      $("form-msg").textContent = "Cliente salvo com sucesso!";
+      $("form-msg").className = "msg ok";
+      limparFormulario();
+      await carregarClientes();
+    });
+
+    $("btn-renovar").addEventListener("click", () => {
+      const d = new Date();
+      d.setDate(d.getDate() + 30);
+      $("campo-vencimento").value = d.toISOString().slice(0, 10);
+      $("form-msg").textContent = "Data ajustada para +30 dias a partir de hoje. Clique em Salvar plano.";
+      $("form-msg").className = "msg ok";
+    });
+
+    $("btn-excluir").addEventListener("click", async () => {
+      const id = $("cliente-id").value;
+      if (!id || !confirm("Tem certeza que deseja excluir este cliente?")) return;
+      const { error } = await sb.from(TABELA).delete().eq("id", id);
+      if (error) {
+        $("form-msg").textContent = "Erro ao excluir: " + error.message;
+        $("form-msg").className = "msg err";
+        return;
+      }
+      limparFormulario();
+      await carregarClientes();
+    });
+
+    // Inicia
+    $("campo-vencimento").value = hojeISO();
+    checarSessao();
+  </script>
+</body>
+</html>
