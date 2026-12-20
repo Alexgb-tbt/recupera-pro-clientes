@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -17,7 +18,9 @@
       --success: #059669;
       --border: #dbe3ec;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -25,15 +28,16 @@
       color: var(--text);
       font-size: 14px;
     }
+
     .hidden { display: none !important; }
 
-    /* Login */
     .auth-wrap {
       min-height: 100vh;
       display: grid;
       place-items: center;
       padding: 16px;
     }
+
     .auth-card {
       width: 100%;
       max-width: 380px;
@@ -43,7 +47,6 @@
       padding: 20px;
     }
 
-    /* App em tela única */
     .app {
       max-width: 1380px;
       margin: 0 auto;
@@ -53,6 +56,7 @@
       flex-direction: column;
       gap: 10px;
     }
+
     .topbar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -64,7 +68,13 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .brand { display: flex; align-items: baseline; gap: 8px; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
     .brand h1 { font-size: 1rem; margin: 0; }
     .brand span { font-size: 0.78rem; color: var(--muted); }
 
@@ -73,6 +83,7 @@
       grid-template-columns: repeat(4, minmax(110px, 1fr));
       gap: 8px;
     }
+
     .kpi {
       background: var(--card);
       border: 1px solid var(--border);
@@ -83,6 +94,7 @@
       align-items: center;
       gap: 6px;
     }
+
     .kpi .lbl { font-size: 0.74rem; color: var(--muted); }
     .kpi .val { font-size: 0.98rem; font-weight: 700; white-space: nowrap; }
     .kpi.alert .val { color: var(--danger); }
@@ -97,6 +109,7 @@
       gap: 8px;
       align-items: center;
     }
+
     .toolbar .grow { flex: 1 1 200px; min-width: 170px; }
 
     .workspace {
@@ -106,6 +119,7 @@
       gap: 10px;
       min-height: 0;
     }
+
     @media (max-width: 900px) {
       .workspace { grid-template-columns: 1fr; }
       .kpis { grid-template-columns: repeat(2, 1fr); }
@@ -120,6 +134,7 @@
       flex-direction: column;
       min-height: 0;
     }
+
     .card h2 { font-size: 0.95rem; margin: 0 0 8px; }
 
     label {
@@ -128,6 +143,7 @@
       color: var(--muted);
       margin: 6px 0 2px;
     }
+
     input, textarea {
       width: 100%;
       padding: 7px 9px;
@@ -138,6 +154,7 @@
       background: #fff;
       color: var(--text);
     }
+
     textarea { resize: none; min-height: 56px; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
@@ -152,6 +169,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
+
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     button.primary:hover:not(:disabled) { background: var(--primary-hover); }
@@ -161,12 +179,14 @@
     button.xs { padding: 4px 7px; font-size: 0.75rem; }
 
     .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
     .preview-line {
       margin-top: 6px;
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--success);
     }
+
     .msg { font-size: 0.78rem; margin-top: 6px; min-height: 18px; }
     .msg.err { color: var(--danger); }
     .msg.ok { color: var(--success); }
@@ -187,14 +207,17 @@
       border: 1px solid var(--border);
       border-radius: 8px;
     }
+
     @media (max-width: 900px) {
       .table-wrap { max-height: 360px; }
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.84rem;
     }
+
     th {
       position: sticky;
       top: 0;
@@ -206,12 +229,15 @@
       font-size: 0.76rem;
       z-index: 1;
     }
+
     td {
       padding: 7px 8px;
       border-bottom: 1px solid #f1f5f9;
       vertical-align: middle;
     }
+
     tr.vencido td:first-child { border-left: 3px solid var(--danger); }
+
     .tag {
       font-size: 0.7rem;
       font-weight: 700;
@@ -220,18 +246,35 @@
       background: #e2e8f0;
       color: #334155;
     }
+
     .tag.vencido { background: #fee2e2; color: #991b1b; }
+
+    .client-name-button {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      padding: 0;
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+      white-space: normal;
+      cursor: pointer;
+    }
+
+    .client-name-button:hover { text-decoration: underline; }
+
     .obs-muted {
       color: var(--muted);
       font-size: 0.76rem;
       display: block;
-      max-width: 240px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      max-width: 260px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      margin-top: 4px;
     }
 
-    /* Gaveta de resumo */
+    .obs-muted.hidden { display: none !important; }
+
     .drawer {
       position: fixed;
       inset: 0;
@@ -240,6 +283,7 @@
       justify-content: flex-end;
       z-index: 50;
     }
+
     .drawer-panel {
       width: 100%;
       max-width: 440px;
@@ -250,6 +294,7 @@
       flex-direction: column;
       gap: 10px;
     }
+
     .drawer-panel textarea {
       flex: 1;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -257,27 +302,35 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- LOGIN -->
   <div id="auth-view" class="auth-wrap">
     <div class="auth-card">
       <h1 style="margin:0 0 4px;">Recupera PRO · Clientes</h1>
-      <p style="margin:0 0 12px;color:var(--muted);font-size:0.85rem;">Entre para acessar sua carteira.</p>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:0.85rem;">
+        Entre para acessar sua carteira.
+      </p>
+
       <label for="auth-email">E-mail</label>
       <input id="auth-email" type="email" autocomplete="email" />
+
       <label for="auth-password">Senha</label>
       <input id="auth-password" type="password" autocomplete="current-password" />
+
       <div class="row" style="margin-top:12px;">
         <button id="btn-login" type="button" class="primary" style="flex:1;">Entrar</button>
         <button id="btn-signup" type="button" style="flex:1;">Criar conta</button>
       </div>
+
       <div id="auth-msg" class="msg"></div>
     </div>
   </div>
 
-  <!-- TELA ÚNICA -->
+  <!-- APLICATIVO -->
   <div id="app-view" class="app hidden">
+
     <div class="topbar">
       <div class="brand">
         <h1>Recupera PRO</h1>
@@ -289,10 +342,22 @@
     <div id="alerta-vencidos" class="alert-strip hidden"></div>
 
     <div class="kpis">
-      <div class="kpi"><span class="lbl">Clientes</span><span id="kpi-qtd" class="val">0</span></div>
-      <div class="kpi"><span class="lbl">Total planos</span><span id="kpi-total" class="val">R$ 0,00</span></div>
-      <div class="kpi"><span class="lbl">Comissão 10%</span><span id="kpi-comissao" class="val">R$ 0,00</span></div>
-      <div class="kpi alert"><span class="lbl">Vencidos</span><span id="kpi-vencidos" class="val">0</span></div>
+      <div class="kpi">
+        <span class="lbl">Clientes</span>
+        <span id="kpi-qtd" class="val">0</span>
+      </div>
+      <div class="kpi">
+        <span class="lbl">Total planos</span>
+        <span id="kpi-total" class="val">R$ 0,00</span>
+      </div>
+      <div class="kpi">
+        <span class="lbl">Comissão 10%</span>
+        <span id="kpi-comissao" class="val">R$ 0,00</span>
+      </div>
+      <div class="kpi alert">
+        <span class="lbl">Vencidos</span>
+        <span id="kpi-vencidos" class="val">0</span>
+      </div>
     </div>
 
     <div class="toolbar">
@@ -304,11 +369,14 @@
     </div>
 
     <div class="workspace">
-      <!-- FORMULÁRIO COMPACTO -->
+
+      <!-- FORMULÁRIO -->
       <div class="card">
         <h2 id="form-titulo">Novo cliente</h2>
+
         <form id="cliente-form">
           <input type="hidden" id="cliente-id" />
+
           <label for="campo-nome">Nome</label>
           <input id="campo-nome" type="text" required />
 
@@ -317,6 +385,7 @@
               <label for="campo-plano">Plano</label>
               <input id="campo-plano" type="text" placeholder="Mensal" />
             </div>
+
             <div>
               <label for="campo-valor">Valor (R$)</label>
               <input id="campo-valor" type="number" step="0.01" min="0" required />
@@ -325,7 +394,10 @@
 
           <label for="campo-vencimento">Vencimento</label>
           <input id="campo-vencimento" type="date" required />
-          <div id="preview-comissao" class="preview-line">Comissão (10%): R$ 0,00</div>
+
+          <div id="preview-comissao" class="preview-line">
+            Comissão (10%): R$ 0,00
+          </div>
 
           <label for="campo-obs">Observações</label>
           <textarea id="campo-obs" placeholder="Anotações..."></textarea>
@@ -334,20 +406,29 @@
             <button type="submit" class="primary" style="flex:1;">Salvar</button>
             <button type="button" id="btn-limpar">Novo</button>
           </div>
+
           <div class="row" style="margin-top:6px;">
-            <button type="button" id="btn-renovar" class="success xs hidden" style="flex:1;">+30 dias</button>
-            <button type="button" id="btn-excluir" class="danger xs hidden">Excluir</button>
+            <button type="button" id="btn-renovar" class="success xs hidden" style="flex:1;">
+              +30 dias
+            </button>
+            <button type="button" id="btn-excluir" class="danger xs hidden">
+              Excluir
+            </button>
           </div>
+
           <div id="form-msg" class="msg"></div>
         </form>
       </div>
 
-      <!-- LISTA EM TABELA -->
+      <!-- CARTEIRA -->
       <div class="card">
         <div class="row" style="justify-content:space-between;margin-bottom:8px;">
           <h2 style="margin:0;">Carteira</h2>
-          <span id="contador-lista" style="font-size:0.78rem;color:var(--muted);">0 exibidos</span>
+          <span id="contador-lista" style="font-size:0.78rem;color:var(--muted);">
+            0 exibidos
+          </span>
         </div>
+
         <div class="table-wrap">
           <table>
             <thead>
@@ -365,21 +446,28 @@
           </table>
         </div>
       </div>
+
     </div>
   </div>
 
-  <!-- GAVETA DE RESUMO -->
+  <!-- RESUMO -->
   <div id="resumo-drawer" class="drawer hidden">
     <div class="drawer-panel">
+
       <div class="row" style="justify-content:space-between;">
         <strong>Resumo rápido</strong>
         <button id="btn-fechar-resumo" type="button" class="xs">Fechar</button>
       </div>
+
       <textarea id="resumo-texto" readonly></textarea>
+
       <div class="row">
-        <button id="btn-copiar-resumo" type="button" class="success" style="flex:1;">Copiar WhatsApp</button>
+        <button id="btn-copiar-resumo" type="button" class="success" style="flex:1;">
+          Copiar WhatsApp
+        </button>
         <button id="btn-baixar-csv" type="button">Baixar CSV</button>
       </div>
+
       <div id="resumo-msg" class="msg ok"></div>
     </div>
   </div>
@@ -390,16 +478,27 @@
     const TABELA = "clientes";
 
     const $ = (id) => document.getElementById(id);
-    const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    const fmtBRL = (v) =>
+      Number(v || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
     const hojeISO = () => new Date().toISOString().slice(0, 10);
     const mesAtualISO = () => new Date().toISOString().slice(0, 7);
+
     const fmtData = (iso) => {
       if (!iso) return "-";
       const [a, m, d] = String(iso).slice(0, 10).split("-");
       return `${d}/${m}/${a}`;
     };
+
     const estaVencido = (iso) => iso && String(iso).slice(0, 10) < hojeISO();
-    const primeiroNome = (n) => (String(n || "").trim().split(/\s+/)[0]) || "Sem nome";
+
+    const primeiroNome = (n) =>
+      (String(n || "").trim().split(/\s+/)[0]) || "Sem nome";
+
     const escHTML = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({
       "&": "&amp;",
       "<": "&lt;",
@@ -419,15 +518,24 @@
 
     function atualizarPreviewComissao() {
       const v = Number($("campo-valor").value || 0);
-      $("preview-comissao").textContent = `Comissão (10%): ${fmtBRL(v * 0.1)}`;
+      $("preview-comissao").textContent =
+        `Comissão (10%): ${fmtBRL(v * 0.1)}`;
     }
+
     $("campo-valor").addEventListener("input", atualizarPreviewComissao);
     atualizarPreviewComissao();
 
     if (!window.supabase || typeof window.supabase.createClient !== "function") {
-      setAuthMsg("SDK do Supabase não carregou. Desative bloqueios no navegador e recarregue.", "err");
+      setAuthMsg(
+        "SDK do Supabase não carregou. Desative bloqueios no navegador e recarregue.",
+        "err"
+      );
     } else {
-      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      const sb = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+      );
 
       let todosClientes = [];
       let clientesExibidos = [];
@@ -448,11 +556,14 @@
       async function checarSessao() {
         try {
           const { data, error } = await sb.auth.getSession();
+
           if (error) {
             setAuthMsg(error.message, "err");
             return;
           }
+
           mostrarApp(data.session);
+
         } catch (err) {
           setAuthMsg(err?.message || "Erro ao verificar sessão.", "err");
         }
@@ -462,23 +573,32 @@
         mostrarApp(session);
       });
 
+      // LOGIN
       $("btn-login").addEventListener("click", async () => {
         const email = $("auth-email").value.trim();
         const password = $("auth-password").value;
+
         if (!email || !password) {
           setAuthMsg("Informe e-mail e senha.", "err");
           return;
         }
+
         $("btn-login").disabled = true;
         setAuthMsg("Entrando...", "");
+
         try {
-          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          const { data, error } = await sb.auth.signInWithPassword({
+            email,
+            password
+          });
+
           if (error) {
             setAuthMsg(error.message, "err");
           } else {
             setAuthMsg("", "");
             mostrarApp(data.session);
           }
+
         } catch (err) {
           setAuthMsg(err?.message || "Falha de rede ao entrar.", "err");
         } finally {
@@ -486,22 +606,34 @@
         }
       });
 
+      // CADASTRO DE CONTA
       $("btn-signup").addEventListener("click", async () => {
         const email = $("auth-email").value.trim();
         const password = $("auth-password").value;
+
         if (!email || !password) {
           setAuthMsg("Informe e-mail e senha para criar conta.", "err");
           return;
         }
+
         $("btn-signup").disabled = true;
         setAuthMsg("Criando conta...", "");
+
         try {
-          const { error } = await sb.auth.signUp({ email, password });
+          const { error } = await sb.auth.signUp({
+            email,
+            password
+          });
+
           if (error) {
             setAuthMsg(error.message, "err");
           } else {
-            setAuthMsg("Conta criada! Confirme o e-mail (se exigido) e entre.", "ok");
+            setAuthMsg(
+              "Conta criada! Confirme o e-mail (se exigido) e entre.",
+              "ok"
+            );
           }
+
         } catch (err) {
           setAuthMsg(err?.message || "Falha ao criar conta.", "err");
         } finally {
@@ -509,85 +641,145 @@
         }
       });
 
+      // SAIR
       $("btn-logout").addEventListener("click", async () => {
         await sb.auth.signOut();
         mostrarApp(null);
       });
 
+      // CARREGAR CLIENTES
       async function carregarClientes() {
         const { data, error } = await sb
           .from(TABELA)
           .select("*")
           .order("vencimento", { ascending: true });
+
         if (error) {
           $("form-msg").textContent = "Erro ao carregar: " + error.message;
           $("form-msg").className = "msg err";
           return;
         }
+
         todosClientes = data || [];
         renderizar();
       }
 
+      // FILTROS
       function aplicarFiltros() {
         const busca = $("filtro-busca").value.trim().toLowerCase();
         const mes = $("filtro-mes").value;
+
         return todosClientes.filter((c) => {
-          if (modoFiltro === "mes" && mes && String(c.vencimento || "").slice(0, 7) !== mes) return false;
+          if (
+            modoFiltro === "mes" &&
+            mes &&
+            String(c.vencimento || "").slice(0, 7) !== mes
+          ) return false;
+
           if (busca) {
-            const alvo = `${c.nome || ""} ${c.plano || ""} ${c.observacoes || ""}`.toLowerCase();
+            const alvo =
+              `${c.nome || ""} ${c.plano || ""} ${c.observacoes || ""}`.toLowerCase();
+
             if (!alvo.includes(busca)) return false;
           }
+
           return true;
         });
       }
 
+      // MOSTRAR CARTEIRA
       function renderizar() {
         clientesExibidos = aplicarFiltros();
 
-        const vencidosGeral = todosClientes.filter((c) => estaVencido(c.vencimento));
+        const vencidosGeral =
+          todosClientes.filter((c) => estaVencido(c.vencimento));
+
         $("kpi-vencidos").textContent = vencidosGeral.length;
+
         if (vencidosGeral.length > 0) {
           $("alerta-vencidos").classList.remove("hidden");
-          $("alerta-vencidos").textContent = `${vencidosGeral.length} cliente(s) vencido(s): ${vencidosGeral.map((c) => primeiroNome(c.nome)).join(", ")}`;
+          $("alerta-vencidos").textContent =
+            `${vencidosGeral.length} cliente(s) vencido(s): ${
+              vencidosGeral.map((c) => primeiroNome(c.nome)).join(", ")
+            }`;
         } else {
           $("alerta-vencidos").classList.add("hidden");
         }
 
-        const total = clientesExibidos.reduce((acc, c) => acc + Number(c.valor || 0), 0);
+        const total = clientesExibidos.reduce(
+          (acc, c) => acc + Number(c.valor || 0),
+          0
+        );
+
         $("kpi-qtd").textContent = clientesExibidos.length;
         $("kpi-total").textContent = fmtBRL(total);
         $("kpi-comissao").textContent = fmtBRL(total * 0.1);
-        $("contador-lista").textContent = `${clientesExibidos.length} exibidos`;
+        $("contador-lista").textContent =
+          `${clientesExibidos.length} exibidos`;
 
         const tbody = $("tbody-clientes");
         tbody.innerHTML = "";
+
         if (!clientesExibidos.length) {
-          tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:18px;">Nenhum cliente no filtro atual.</td></tr>`;
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" style="color:var(--muted);text-align:center;padding:18px;">
+                Nenhum cliente no filtro atual.
+              </td>
+            </tr>
+          `;
         } else {
+
           clientesExibidos.forEach((c) => {
             const venc = estaVencido(c.vencimento);
             const valor = Number(c.valor || 0);
             const tr = document.createElement("tr");
+
             if (venc) tr.className = "vencido";
+
             tr.innerHTML = `
               <td>
-                <strong>${escHTML(c.nome)}</strong>
-                ${c.observacoes ? `<span class="obs-muted">${escHTML(c.observacoes)}</span>` : ""}
+                <button type="button" class="client-name-button" aria-expanded="false">
+                  ${escHTML(c.nome)}
+                </button>
+                <span class="obs-muted hidden">
+                  ${c.observacoes
+                    ? escHTML(c.observacoes)
+                    : "Nenhuma observação cadastrada."}
+                </span>
               </td>
               <td>${escHTML(c.plano || "-")}</td>
               <td><strong>${fmtBRL(valor)}</strong></td>
-              <td style="color:var(--success);font-weight:700;">${fmtBRL(valor * 0.1)}</td>
+              <td style="color:var(--success);font-weight:700;">
+                ${fmtBRL(valor * 0.1)}
+              </td>
               <td>${fmtData(c.vencimento)}</td>
-              <td><span class="tag ${venc ? "vencido" : ""}">${venc ? "Vencido" : "Em dia"}</span></td>
+              <td>
+                <span class="tag ${venc ? "vencido" : ""}">
+                  ${venc ? "Vencido" : "Em dia"}
+                </span>
+              </td>
               <td>
                 <div class="row">
                   <button type="button" class="xs act-edit">Editar</button>
-                  <button type="button" class="xs act-renew">+30d</button>
                 </div>
               </td>
             `;
-            tr.querySelector(".act-edit").addEventListener("click", () => preencherFormulario(c));
-            tr.querySelector(".act-renew").addEventListener("click", () => renovarRapido(c));
+
+            tr.querySelector(".act-edit").addEventListener(
+              "click",
+              () => preencherFormulario(c)
+            );
+
+            const nomeBtn = tr.querySelector(".client-name-button");
+            const obs = tr.querySelector(".obs-muted");
+
+            nomeBtn.addEventListener("click", () => {
+              const aberto = !obs.classList.contains("hidden");
+              obs.classList.toggle("hidden", aberto);
+              nomeBtn.setAttribute("aria-expanded", String(!aberto));
+            });
+
             tbody.appendChild(tr);
           });
         }
@@ -597,6 +789,7 @@
         }
       }
 
+      // FILTRO POR MÊS
       $("btn-modo-mes").addEventListener("click", () => {
         modoFiltro = "mes";
         $("btn-modo-mes").classList.add("active");
@@ -604,6 +797,8 @@
         $("filtro-mes").classList.remove("hidden");
         renderizar();
       });
+
+      // MOSTRAR TODOS
       $("btn-modo-todos").addEventListener("click", () => {
         modoFiltro = "todos";
         $("btn-modo-todos").classList.add("active");
@@ -611,16 +806,25 @@
         $("filtro-mes").classList.add("hidden");
         renderizar();
       });
+
       $("filtro-mes").addEventListener("change", renderizar);
       $("filtro-busca").addEventListener("input", renderizar);
 
+      // RESUMO
       function montarTextoResumo() {
-        const total = clientesExibidos.reduce((acc, c) => acc + Number(c.valor || 0), 0);
-        const periodo = modoFiltro === "mes" ? `Mês ${$("filtro-mes").value}` : "Todos";
+        const total = clientesExibidos.reduce(
+          (acc, c) => acc + Number(c.valor || 0),
+          0
+        );
+
+        const periodo =
+          modoFiltro === "mes" ? `Mês ${$("filtro-mes").value}` : "Todos";
+
         const linhas = clientesExibidos.map((c) => {
           const v = Number(c.valor || 0);
           return `${primeiroNome(c.nome)} | ${fmtBRL(v)} | 10%: ${fmtBRL(v * 0.1)}`;
         });
+
         return [
           `Resumo (${periodo})`,
           ...(linhas.length ? linhas : ["Sem clientes"]),
@@ -634,11 +838,18 @@
         $("resumo-msg").textContent = "";
         $("resumo-drawer").classList.remove("hidden");
       });
-      $("btn-fechar-resumo").addEventListener("click", () => $("resumo-drawer").classList.add("hidden"));
-      $("resumo-drawer").addEventListener("click", (e) => {
-        if (e.target === $("resumo-drawer")) $("resumo-drawer").classList.add("hidden");
+
+      $("btn-fechar-resumo").addEventListener("click", () => {
+        $("resumo-drawer").classList.add("hidden");
       });
 
+      $("resumo-drawer").addEventListener("click", (e) => {
+        if (e.target === $("resumo-drawer")) {
+          $("resumo-drawer").classList.add("hidden");
+        }
+      });
+
+      // COPIAR RESUMO PARA WHATSAPP
       $("btn-copiar-resumo").addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText($("resumo-texto").value);
@@ -646,56 +857,86 @@
           $("resumo-texto").select();
           document.execCommand("copy");
         }
+
         $("resumo-msg").textContent = "Copiado para o WhatsApp!";
       });
 
+      // BAIXAR CSV
       $("btn-baixar-csv").addEventListener("click", () => {
         const cab = ["Primeiro_Nome", "Valor_Plano", "Comissao_10%"];
+
         const linhas = clientesExibidos.map((c) => {
           const v = Number(c.valor || 0);
-          return [primeiroNome(c.nome), v.toFixed(2).replace(".", ","), (v * 0.1).toFixed(2).replace(".", ",")];
+
+          return [
+            primeiroNome(c.nome),
+            v.toFixed(2).replace(".", ","),
+            (v * 0.1).toFixed(2).replace(".", ",")
+          ];
         });
-        const csv = [cab, ...linhas].map((r) => r.map((x) => `"${x}"`).join(";")).join("\n");
-        const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+
+        const csv = [cab, ...linhas]
+          .map((r) => r.map((x) => `"${x}"`).join(";"))
+          .join("\n");
+
+        const blob = new Blob(
+          ["\uFEFF" + csv],
+          { type: "text/csv;charset=utf-8;" }
+        );
+
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
+
         a.href = url;
-        a.download = `resumo-${modoFiltro === "mes" ? $("filtro-mes").value : "todos"}.csv`;
+        a.download =
+          `resumo-${modoFiltro === "mes" ? $("filtro-mes").value : "todos"}.csv`;
+
         a.click();
         URL.revokeObjectURL(url);
+
         $("resumo-msg").textContent = "CSV baixado!";
       });
 
+      // EDITAR CLIENTE
       function preencherFormulario(c) {
         $("form-titulo").textContent = "Editar cliente";
         $("cliente-id").value = c.id;
         $("campo-nome").value = c.nome || "";
         $("campo-plano").value = c.plano || "";
         $("campo-valor").value = c.valor ?? "";
-        $("campo-vencimento").value = String(c.vencimento || "").slice(0, 10);
+        $("campo-vencimento").value =
+          String(c.vencimento || "").slice(0, 10);
         $("campo-obs").value = c.observacoes || "";
+
         $("btn-renovar").classList.remove("hidden");
         $("btn-excluir").classList.remove("hidden");
+
         $("form-msg").textContent = "";
         atualizarPreviewComissao();
       }
 
+      // LIMPAR FORMULÁRIO
       function limparFormulario() {
         $("form-titulo").textContent = "Novo cliente";
         $("cliente-id").value = "";
         $("cliente-form").reset();
         $("campo-vencimento").value = hojeISO();
+
         $("btn-renovar").classList.add("hidden");
         $("btn-excluir").classList.add("hidden");
+
         $("form-msg").textContent = "";
         atualizarPreviewComissao();
       }
 
       $("btn-limpar").addEventListener("click", limparFormulario);
 
+      // SALVAR CLIENTE
       $("cliente-form").addEventListener("submit", async (e) => {
         e.preventDefault();
+
         const id = $("cliente-id").value;
+
         const payload = {
           nome: $("campo-nome").value.trim(),
           plano: $("campo-plano").value.trim(),
@@ -703,50 +944,54 @@
           vencimento: $("campo-vencimento").value,
           observacoes: $("campo-obs").value.trim()
         };
+
         const { error } = id
           ? await sb.from(TABELA).update(payload).eq("id", id)
           : await sb.from(TABELA).insert([payload]);
+
         if (error) {
           $("form-msg").textContent = "Erro: " + error.message;
           $("form-msg").className = "msg err";
           return;
         }
+
         $("form-msg").textContent = "Salvo!";
         $("form-msg").className = "msg ok";
+
         limparFormulario();
         await carregarClientes();
       });
 
-      async function renovarRapido(c) {
-        const d = new Date();
-        d.setDate(d.getDate() + 30);
-        const novaData = d.toISOString().slice(0, 10);
-        const { error } = await sb.from(TABELA).update({ vencimento: novaData }).eq("id", c.id);
-        if (error) {
-          $("form-msg").textContent = "Erro ao renovar: " + error.message;
-          $("form-msg").className = "msg err";
-          return;
-        }
-        await carregarClientes();
-      }
-
+      // RENOVAR CLIENTE: BOTÃO DISPONÍVEL SOMENTE NA EDIÇÃO
       $("btn-renovar").addEventListener("click", () => {
         const d = new Date();
         d.setDate(d.getDate() + 30);
+
         $("campo-vencimento").value = d.toISOString().slice(0, 10);
-        $("form-msg").textContent = "Vencimento atualizado para +30 dias. Clique em Salvar.";
+
+        $("form-msg").textContent =
+          "Vencimento atualizado para +30 dias. Clique em Salvar.";
+
         $("form-msg").className = "msg ok";
       });
 
+      // EXCLUIR CLIENTE
       $("btn-excluir").addEventListener("click", async () => {
         const id = $("cliente-id").value;
+
         if (!id || !confirm("Excluir este cliente?")) return;
-        const { error } = await sb.from(TABELA).delete().eq("id", id);
+
+        const { error } = await sb
+          .from(TABELA)
+          .delete()
+          .eq("id", id);
+
         if (error) {
           $("form-msg").textContent = "Erro: " + error.message;
           $("form-msg").className = "msg err";
           return;
         }
+
         limparFormulario();
         await carregarClientes();
       });
